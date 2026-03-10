@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahe Ramzaan Assignment 2026</title>
+
+<style>
+  body{
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    margin:20px;
+  }
+
+  .card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    max-width:1000px;
+    margin:auto;
+    margin-bottom:20px;
+  }
+
+  .arabic-line{
+    font-size:38px;
+    text-align:center;
+    direction:rtl;
+    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;
+    font-weight:700;
+    margin-bottom:18px;
+    line-height:1.8;
+  }
+
+  .main-heading{
+    font-size:32px;
+    text-align:center;
+    font-weight:700;
+    margin-bottom:20px;
+  }
+
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+
+  .timer{
+    font-weight:bold;
+    font-size:18px;
+  }
+
+  .danger{
+    color:#b00020;
+  }
+
+  .row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  label{
+    font-weight:600;
+    font-size:14px;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  input{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    width:260px;
+    font-size:14px;
+  }
+
+  button{
+    padding:10px 16px;
+    border-radius:8px;
+    border:0;
+    cursor:pointer;
+    font-size:14px;
+  }
+
+  .primary{
+    background:#2b6cff;
+    color:#fff;
+  }
+
+  .secondary{
+    background:#eee;
+  }
+
+  .q{
+    margin-top:15px;
+    padding:14px;
+    border:1px solid #eee;
+    border-radius:8px;
+    background:#fafafa;
+    scroll-margin-top: 220px;
+  }
+
+  .q h3{
+    margin:0 0 10px;
+    line-height:1.5;
+    font-size:16px;
+  }
+
+  .opt{
+    display:block;
+    padding:10px;
+    border:1px solid #e6e6e6;
+    border-radius:8px;
+    margin-top:8px;
+    background:#fff;
+    cursor:pointer;
+    line-height:1.5;
+    font-weight:normal;
+  }
+
+  .opt input{
+    width:auto;
+    margin-right:8px;
+  }
+
+  .hidden{
+    display:none;
+  }
+
+  .result-item{
+    border-top:1px dashed #ccc;
+    margin-top:10px;
+    padding-top:10px;
+    line-height:1.6;
+  }
+
+  .student-box{
+    background:#eef3ff;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    border:1px solid #d7e3ff;
+    line-height:1.8;
+  }
+
+  .pill{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;
+    margin-bottom:6px;
+  }
+
+  .ok{
+    background:#eaffea;
+    color:#0b6b0b;
+  }
+
+  .bad{
+    background:#ffeaea;
+    color:#9b1212;
+  }
+
+  .muted{
+    color:#666;
+    font-size:13px;
+  }
+
+  .notice{
+    background:#fff3cd;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #f1df8a;
+    margin-top:10px;
+    color:#6a5200;
+  }
+
+  .question-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+  }
+
+  .qnav-btn{
+    width:42px;
+    height:42px;
+    border-radius:8px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    background:#eee;
+  }
+
+  .qnav-btn.answered{
+    background:#d8f3dc;
+    color:#1b6e28;
+  }
+
+  .qnav-btn.unanswered{
+    background:#ffd6d6;
+    color:#a00000;
+  }
+
+  .qnav-btn.current{
+    outline:3px solid #2b6cff;
+  }
+
+  .sticky-header{
+    position:sticky;
+    top:0;
+    background:#fff;
+    z-index:1000;
+    padding-bottom:10px;
+    border-bottom:1px solid #eee;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  @media (max-width:700px){
+    .main-heading{font-size:28px;}
+    .arabic-line{font-size:28px;}
+    input{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="welcomeCard">
+
+  <div class="arabic-line">
+    بِسْمِهِ تَعَالَى وَبِذِكْرِ وَلِيِّهِ، وَصَلَّى اللهُ عَلَيْكَ يَا وَلِيَّ الْعَصْرِ، أَدْرِكْنَا
+  </div>
+
+  <div class="main-heading">Mahe Ramzaan Assignment 2026</div>
+
+  <div class="topbar">
+    <div>Total Questions: <b>20</b> • Total Marks: <b>100</b> • Time: <b>30 minutes</b></div>
+    <div class="timer" id="timerBox">Time Left: <span id="timer">30:00</span></div>
+  </div>
+
+  <h3>Student Information</h3>
+
+  <div class="row">
+    <div>
+      <label>Full Name</label>
+      <input id="studentName" placeholder="Enter full name" />
+    </div>
+
+    <div>
+      <label>Class Number</label>
+      <input id="studentRoll" placeholder="Enter class number" />
+    </div>
+
+    <div>
+      <label>Email Address</label>
+      <input id="studentEmail" placeholder="Enter email address" />
+    </div>
+  </div>
+
+  <div class="notice">
+    Once the exam starts, answers are auto-saved. Do not close or refresh the page unless necessary.
+  </div>
+
+  <br>
+  <button class="primary" id="startBtn">Start Exam</button>
+</div>
+
+<div class="card hidden" id="examCard">
+
+  <div class="sticky-header">
+    <div class="topbar">
+      <div><b>Mahe Ramzaan Assignment 2026</b></div>
+      <div class="timer" id="timerBox2">Time Left: <span id="timer2">30:00</span></div>
+    </div>
+
+    <div class="muted">Please answer all questions. Submit will work only after every question is answered.</div>
+
+    <div class="notice">
+      Safety features enabled: auto-save, restore after accidental refresh, and leave-page warning.
+    </div>
+
+    <div id="questionNav" class="question-nav"></div>
+  </div>
+
+  <div id="questions"></div>
+
+  <br>
+  <button class="primary" id="submitBtn">Submit Exam</button>
+  <button class="secondary" id="resetBtn" type="button">Reset Answers</button>
+</div>
+
+<div class="card hidden" id="resultCard">
+  <h3>Result</h3>
+
+  <div class="student-box" id="studentInfoBox"></div>
+
+  <div id="emailStatus" class="muted" style="margin-bottom:10px;"></div>
+
+  <div id="detail"></div>
+</div>
+
+<script>
+const TOTAL_MINUTES = 30;
+const MARKS_PER_Q = 5;
+const TEACHER_EMAIL = "sec.comm110@gmail.com";
+const RESULT_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE";
+
+const STORAGE_KEY = "ramzan_exam_state_v3";
+const AUTOSAVE_INTERVAL_MS = 5000;
+
+const QUESTIONS = [
+  {
+    id: 1,
+    text: "In response to the Jews claiming “We believe only in what was revealed to us,” the Quran asks why they killed prophets earlier. What contradiction does this question reveal?",
+    options: {
+      a: "Their belief depended only on political leadership",
+      b: "If they truly believed in Allah’s message, they would not kill His prophets",
+      c: "Prophets were not meant to guide Bani Israel",
+      d: "Scriptures can exist without prophets"
+    },
+    correct: "b"
+  },
+  {
+    id: 2,
+    text: "On the Day of Judgment, after people testify to Tawheed and Prophethood, they will be stopped and questioned specifically about:",
+    options: {
+      a: "Their knowledge of previous scriptures",
+      b: "Their migration and struggles",
+      c: "Their sincerity in prayer",
+      d: "The Wilayat of Ali Ibne Abi Talib (a.s.)"
+    },
+    correct: "d"
+  },
+  {
+    id: 3,
+    text: "The Quran says: “وَقِفُوهُمْ إِنَّهُم مَّسْـُٔولُونَ” — “And stop them, for they shall be questioned.” According to the Quran, this verse belongs to which Surah and Ayah?",
+    options: {
+      a: "Surah Al-Baqarah 2:24",
+      b: "Surah As-Saffat 37:24",
+      c: "Surah Yasin 36:24",
+      d: "Surah Al-Mulk 67:24"
+    },
+    correct: "b"
+  },
+  {
+    id: 4,
+    text: "According to the Tafseer, why does rejecting the Quran automatically imply lack of true belief in the Taurat?",
+    options: {
+      a: "Because Taurat was completely false",
+      b: "Because Taurat was abrogated without any conditions",
+      c: "Because Allah had taken a covenant that belief in one scripture required belief in the other",
+      d: "Because the Jews never possessed the Taurat"
+    },
+    correct: "c"
+  },
+  {
+    id: 5,
+    text: "What additional testimony besides the testimony of the Prophethood of Muhammad (S) will people be questioned about?",
+    options: {
+      a: "The testimony of belief in angels",
+      b: "The Wilayat of Ali ibn Abi Talib (a.s.) and the Wilayat of Aale Muhammad",
+      c: "The testimony of fasting and prayer",
+      d: "The testimony of charity and pilgrimage"
+    },
+    correct: "b"
+  },
+  {
+    id: 6,
+    text: "The act of calf worship by Bani Israel during the absence of Musa (a.s.) primarily reflects which of the following?",
+    options: {
+      a: "A temporary emotional reaction to uncertainty",
+      b: "A cultural misunderstanding later corrected",
+      c: "A denial of monotheism along with rejection of the divinely appointed successor Harun (a.s.)",
+      d: "Lack of awareness about divine prohibitions"
+    },
+    correct: "c"
+  },
+  {
+    id: 7,
+    text: "When the roof beams changed into snakes, why did the Prophet (S) tell the frightened Jews to pray through Muhammad (S) and Ali (a.s.)?",
+    options: {
+      a: "To check if they were brave",
+      b: "To show that safety comes by accepting Allah’s chosen leaders",
+      c: "To prove it was only a magic trick",
+      d: "To scare them more"
+    },
+    correct: "b"
+  },
+  {
+    id: 8,
+    text: "Both during the time of Musa (a.s.) and during the time of the Prophet (S), locusts were sent as a divine sign. What is the key difference highlighted between the two events?",
+    options: {
+      a: "In Musa’s time, locusts attacked believers; in the Prophet’s time, they attacked everyone.",
+      b: "In Musa’s time, locusts destroyed crops; in the Prophet’s time, they directly destroyed the enemies themselves.",
+      c: "In Musa’s time, locusts appeared naturally; in the Prophet’s time, they were man-made.",
+      d: "In Musa’s time, locusts were a minor sign; in the Prophet’s time, they were not considered a miracle."
+    },
+    correct: "b"
+  },
+  {
+    id: 9,
+    text: "What was the result when Abu Saeed Khudri drank the blood of the Holy Prophet (S) instead of burying it?",
+    options: {
+      a: "The Prophet became angry and punished him",
+      b: "Nothing happened after that",
+      c: "The Prophet said Hellfire would not touch him because the Prophet’s blood had mixed with his",
+      d: "He was ordered to leave the community"
+    },
+    correct: "c"
+  },
+  {
+    id: 10,
+    text: "The miracle of ‘Tamas’, in which a person’s wealth turned into stones, primarily serves as a warning against:",
+    options: {
+      a: "Trading goods without permission",
+      b: "Disobedience and neglect of parents despite having wealth",
+      c: "Collecting too much property",
+      d: "Working for personal success"
+    },
+    correct: "b"
+  },
+  {
+    id: 11,
+    text: "When Musa (a.s.) brought the book containing rights, duties, and commands, it stated that deeds would not be accepted without respect for Muhammad (S), Ali (a.s.), and their progeny. What key message does this convey?",
+    options: {
+      a: "Belief in Musa (a.s.) alone is enough for salvation",
+      b: "Leadership and obedience to divinely appointed authorities are essential for acceptance of deeds",
+      c: "Good actions automatically guarantee success regardless of belief",
+      d: "Only Bani Israel were required to follow these commands"
+    },
+    correct: "b"
+  },
+  {
+    id: 12,
+    text: "After burning the calf and throwing its ashes into the sea, Musa (a.s.) ordered the people to drink the water. What was the main purpose of this command?",
+    options: {
+      a: "To purify the community spiritually",
+      b: "To punish everyone equally",
+      c: "To expose and identify those who had secretly worshipped the calf",
+      d: "To prove the power of the sea"
+    },
+    correct: "c"
+  },
+  {
+    id: 13,
+    text: "When Bani Israel refused to accept the command regarding the superiority of Muhammad (S), Ali (a.s.), and their progeny, what was their main reason for rejection?",
+    options: {
+      a: "They did not understand the language of the book",
+      b: "They believed their own prophet and community were superior and found it difficult to accept the excellence of others",
+      c: "They doubted Musa’s (a.s.) prophethood",
+      d: "They preferred worldly leadership over religious authority"
+    },
+    correct: "b"
+  },
+  {
+    id: 14,
+    text: "When the mountain was raised over the head of Bani Israel and they accepted the covenant under that condition, what deeper issue is highlighted about their faith?",
+    options: {
+      a: "Their faith was strong but tested",
+      b: "Their acceptance was based on conviction and love",
+      c: "Their obedience was driven by fear rather than sincere belief",
+      d: "They fully understood and embraced the command"
+    },
+    correct: "c"
+  },
+  {
+    id: 15,
+    text: "When Bani Israel repeatedly broke their covenant despite witnessing clear signs, what fundamental weakness in their character is highlighted?",
+    options: {
+      a: "Lack of intelligence",
+      b: "Forgetfulness of past events",
+      c: "Attachment to worldly desires over divine guidance",
+      d: "Fear of neighboring nations"
+    },
+    correct: "c"
+  },
+  {
+    id: 16,
+    text: "When the first group went to Mount Abu Qubais to witness the miracle of Nuh (a.s.), what happened when they were trapped by the rising flood?",
+    options: {
+      a: "Angels came and carried them away",
+      b: "They climbed the mountain and were rescued when they held the hands of Ali (a.s.) and his two sons",
+      c: "The water suddenly disappeared without any help",
+      d: "Abu Jahl came and saved them"
+    },
+    correct: "b"
+  },
+  {
+    id: 17,
+    text: "When reminders of past covenants and divine signs were presented to Bani Israel, yet they continued in denial, what core issue does this persistence reveal?",
+    options: {
+      a: "They lacked access to authentic scripture",
+      b: "Their disbelief was rooted in arrogance despite clear evidence",
+      c: "They misunderstood Musa’s (a.s.) instructions",
+      d: "They were forced by external enemies to reject the truth"
+    },
+    correct: "b"
+  },
+  {
+    id: 18,
+    text: "Repeated rejection of divine guidance despite clear proofs mainly illustrates which spiritual danger?",
+    options: {
+      a: "Weak memory and confusion",
+      b: "Lack of physical strength",
+      c: "Hardened hearts that resist truth even after clear signs",
+      d: "Temporary emotional instability"
+    },
+    correct: "c"
+  },
+  {
+    id: 19,
+    text: "When Lady Fatima (s.a.) enters Paradise, what will happen to help her followers cross the Sirat bridge?",
+    options: {
+      a: "Angels will carry them directly into Paradise",
+      b: "Her chador will be spread over the Sirat bridge and her followers will hold its threads",
+      c: "The bridge will disappear for her followers",
+      d: "The followers will walk behind the Prophet (S) only"
+    },
+    correct: "b"
+  },
+  {
+    id: 20,
+    text: "According to the passage, how will Hamza (r.a.) help his friends who are unable to cross the Sirat bridge because of the wall of fire?",
+    options: {
+      a: "Angels will carry them over the bridge",
+      b: "Hamza (r.a.) will destroy the bridge",
+      c: "Hamza (r.a.) will use a spear given by Ali (a.s.) to push back the walls of fire",
+      d: "The fire will disappear on its own"
+    },
+    correct: "c"
+  }
+];
+
+const qWrap = document.getElementById("questions");
+
+let timerInterval = null;
+let remainingSeconds = TOTAL_MINUTES * 60;
+let autoSaveInterval = null;
+let examStarted = false;
+let examSubmitted = false;
+
+function renderQuestions() {
+  qWrap.innerHTML = "";
+
+  QUESTIONS.forEach(q => {
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "question_" + q.id;
+
+    div.innerHTML = `
+      <h3>Q${q.id}. ${escapeHtml(q.text)}</h3>
+      ${renderOpt(q, "a")}
+      ${renderOpt(q, "b")}
+      ${renderOpt(q, "c")}
+      ${renderOpt(q, "d")}
+    `;
+
+    qWrap.appendChild(div);
+  });
+
+  renderQuestionNav();
+
+  document.querySelectorAll('input[type="radio"]').forEach(r => {
+    r.addEventListener("change", () => {
+      updateQuestionNav();
+      saveExamState();
+    });
+  });
+}
+
+function renderOpt(q, key) {
+  return `
+    <label class="opt">
+      <input type="radio" name="q_${q.id}" value="${key}">
+      <b>(${key})</b> ${escapeHtml(q.options[key])}
+    </label>
+  `;
+}
+
+function renderQuestionNav() {
+  const nav = document.getElementById("questionNav");
+  nav.innerHTML = "";
+
+  QUESTIONS.forEach(q => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "qnav-btn unanswered";
+    btn.id = "nav_" + q.id;
+    btn.textContent = q.id;
+
+    btn.addEventListener("click", () => {
+      const el = document.getElementById("question_" + q.id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        setCurrentNav(q.id);
+      }
+    });
+
+    nav.appendChild(btn);
+  });
+
+  updateQuestionNav();
+}
+
+function updateQuestionNav() {
+  QUESTIONS.forEach(q => {
+    const btn = document.getElementById("nav_" + q.id);
+    if (!btn) return;
+
+    btn.classList.remove("answered", "unanswered");
+    if (getSelected(q.id)) {
+      btn.classList.add("answered");
+    } else {
+      btn.classList.add("unanswered");
+    }
+  });
+}
+
+function setCurrentNav(qid) {
+  document.querySelectorAll(".qnav-btn").forEach(b => b.classList.remove("current"));
+  const btn = document.getElementById("nav_" + qid);
+  if (btn) btn.classList.add("current");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    "\"":"&quot;",
+    "'":"&#39;"
+  }[m]));
+}
+
+function updateTimer() {
+  const mm = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
+  const ss = (remainingSeconds % 60).toString().padStart(2, "0");
+  const timeText = `${mm}:${ss}`;
+
+  document.getElementById("timer").textContent = timeText;
+  document.getElementById("timer2").textContent = timeText;
+
+  document.getElementById("timerBox").classList.toggle("danger", remainingSeconds <= 300);
+  document.getElementById("timerBox2").classList.toggle("danger", remainingSeconds <= 300);
+}
+
+function startTimer() {
+  if (timerInterval) return;
+
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    updateTimer();
+    saveExamState();
+
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      alert("Time Up! Exam will be submitted now.");
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function startAutoSave() {
+  if (autoSaveInterval) return;
+  autoSaveInterval = setInterval(() => {
+    if (examStarted && !examSubmitted) {
+      saveExamState();
+    }
+  }, AUTOSAVE_INTERVAL_MS);
+}
+
+function stopAutoSave() {
+  if (autoSaveInterval) {
+    clearInterval(autoSaveInterval);
+    autoSaveInterval = null;
+  }
+}
+
+function getSelected(id) {
+  const el = document.querySelector(`input[name="q_${id}"]:checked`);
+  return el ? el.value : null;
+}
+
+function collectAnswers() {
+  const answers = {};
+  QUESTIONS.forEach(q => {
+    answers[q.id] = getSelected(q.id);
+  });
+  return answers;
+}
+
+function saveExamState() {
+  try {
+    const state = {
+      examStarted,
+      examSubmitted,
+      remainingSeconds,
+      student: {
+        name: document.getElementById("studentName").value.trim(),
+        roll: document.getElementById("studentRoll").value.trim(),
+        email: document.getElementById("studentEmail").value.trim()
+      },
+      answers: collectAnswers(),
+      savedAt: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function loadExamState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function clearExamState() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {}
+}
+
+function restoreAnswers(answers) {
+  if (!answers) return;
+  Object.keys(answers).forEach(qid => {
+    const val = answers[qid];
+    if (!val) return;
+    const input = document.querySelector(`input[name="q_${qid}"][value="${val}"]`);
+    if (input) input.checked = true;
+  });
+}
+
+function enableLeaveWarning() {
+  window.addEventListener("beforeunload", beforeUnloadHandler);
+}
+
+function disableLeaveWarning() {
+  window.removeEventListener("beforeunload", beforeUnloadHandler);
+}
+
+function beforeUnloadHandler(e) {
+  if (examStarted && !examSubmitted) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+}
+
+function restoreExamIfAvailable() {
+  const state = loadExamState();
+  if (!state || !state.examStarted || state.examSubmitted) return;
+
+  const restore = confirm("A saved exam session was found. Do you want to continue from where you left off?");
+  if (!restore) {
+    clearExamState();
+    return;
+  }
+
+  document.getElementById("studentName").value = state.student?.name || "";
+  document.getElementById("studentRoll").value = state.student?.roll || "";
+  document.getElementById("studentEmail").value = state.student?.email || "";
+
+  remainingSeconds = typeof state.remainingSeconds === "number" ? state.remainingSeconds : TOTAL_MINUTES * 60;
+  updateTimer();
+
+  document.getElementById("welcomeCard").classList.add("hidden");
+  document.getElementById("examCard").classList.remove("hidden");
+
+  renderQuestions();
+  restoreAnswers(state.answers);
+  updateQuestionNav();
+
+  examStarted = true;
+  examSubmitted = false;
+
+  enableLeaveWarning();
+  startTimer();
+  startAutoSave();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+updateTimer();
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  const name = document.getElementById("studentName").value.trim();
+  const roll = document.getElementById("studentRoll").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+
+  if (!name) {
+    alert("Please enter Full Name.");
+    return;
+  }
+
+  if (!roll) {
+    alert("Please enter Class Number.");
+    return;
+  }
+
+  if (!email || !email.includes("@")) {
+    alert("Please enter a valid Email Address.");
+    return;
+  }
+
+  document.getElementById("welcomeCard").classList.add("hidden");
+  document.getElementById("examCard").classList.remove("hidden");
+
+  renderQuestions();
+
+  examStarted = true;
+  examSubmitted = false;
+
+  enableLeaveWarning();
+  startTimer();
+  startAutoSave();
+  saveExamState();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all answers?")) return;
+  document.querySelectorAll("input[type=radio]").forEach(r => r.checked = false);
+  updateQuestionNav();
+  saveExamState();
+});
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+  const unanswered = QUESTIONS.filter(q => !getSelected(q.id));
+
+  if (unanswered.length > 0) {
+    const firstUnanswered = unanswered[0];
+    const qNumbers = unanswered.map(q => q.id).join(", ");
+
+    alert("Please answer all questions before submitting.\nUnanswered question(s): " + qNumbers);
+
+    const el = document.getElementById("question_" + firstUnanswered.id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setCurrentNav(firstUnanswered.id);
+    return;
+  }
+
+  submitExam(false);
+});
+
+async function submitExam(isAuto = false) {
+  const submitBtn = document.getElementById("submitBtn");
+  if (submitBtn) submitBtn.disabled = true;
+
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  stopAutoSave();
+
+  examSubmitted = true;
+  disableLeaveWarning();
+
+  const student = {
+    name: document.getElementById("studentName").value.trim(),
+    email: document.getElementById("studentEmail").value.trim(),
+    roll: document.getElementById("studentRoll").value.trim()
+  };
+
+  let correctCount = 0;
+
+  const details = QUESTIONS.map(q => {
+    const chosen = getSelected(q.id);
+    const isCorrect = chosen === q.correct;
+    if (isCorrect) correctCount++;
+
+    return {
+      id: q.id,
+      question: q.text,
+      chosen,
+      correct: q.correct,
+      isCorrect,
+      options: q.options
+    };
+  });
+
+  const payload = {
+    examTitle: "Mahe Ramzaan Assignment 2026 - MCQ Exam",
+    totalQuestions: QUESTIONS.length,
+    totalMarks: QUESTIONS.length * MARKS_PER_Q,
+    marksPerQuestion: MARKS_PER_Q,
+    durationMinutes: TOTAL_MINUTES,
+    remainingSeconds,
+    isAutoSubmit: isAuto,
+    student,
+    teacherEmail: TEACHER_EMAIL,
+    score: correctCount * MARKS_PER_Q,
+    correctCount,
+    details,
+    submittedAt: new Date().toISOString()
+  };
+
+  clearExamState();
+  showResult(payload);
+
+  if (RESULT_WEBHOOK_URL && RESULT_WEBHOOK_URL !== "https://script.google.com/macros/s/AKfycbxSe0j4QaRqyKaPwv8gfawsFGrkwHPNCA7uQaJpezoyDIJ-lSW22cW8zYyxtOWbyfc8ug/exec") {
+    try {
+      await fetch(RESULT_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById("emailStatus").textContent =
+        "✅ Result submitted. Email has been sent to Student.";
+    } catch (e) {
+      document.getElementById("emailStatus").textContent =
+        "⚠️ Email sending failed: " + e.message;
+    }
+  } else {
+    document.getElementById("emailStatus").textContent =
+      "ℹ️ Result generated locally. Add your Google Apps Script URL to enable email sending.";
+  }
+}
+
+function showResult(payload) {
+  document.getElementById("examCard").classList.add("hidden");
+  document.getElementById("resultCard").classList.remove("hidden");
+
+  document.getElementById("studentInfoBox").innerHTML = `
+    <b>Full Name:</b> ${escapeHtml(payload.student.name)}<br>
+    <b>Email Address:</b> ${escapeHtml(payload.student.email)}<br>
+    <b>Class Number:</b> ${escapeHtml(payload.student.roll)}<br><br>
+    <b>Score: ${payload.score} / ${payload.totalMarks} • Correct: ${payload.correctCount}/${payload.totalQuestions}</b>
+  `;
+
+  const detail = document.getElementById("detail");
+  detail.innerHTML = "";
+
+  payload.details.forEach(d => {
+    const chosenText = d.chosen ? `(${d.chosen}) ${d.options[d.chosen]}` : "Not Answered";
+    const correctText = `(${d.correct}) ${d.options[d.correct]}`;
+
+    const div = document.createElement("div");
+    div.className = "result-item";
+    div.innerHTML = `
+      <div><b>Q${d.id}.</b> ${escapeHtml(d.question)}</div>
+      <div style="margin-top:6px;">
+        <span class="pill ${d.isCorrect ? "ok" : "bad"}">${d.isCorrect ? "Correct" : "Wrong"}</span><br>
+        <b>Your Answer:</b> ${escapeHtml(chosenText)}<br>
+        <b>Correct Answer:</b> ${escapeHtml(correctText)}
+      </div>
+    `;
+    detail.appendChild(div);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+restoreExamIfAvailable();
+</script>
+
+</body>
+</html>

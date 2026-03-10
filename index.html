@@ -101,7 +101,7 @@
     border:1px solid #eee;
     border-radius:8px;
     background:#fafafa;
-    scroll-margin-top: 220px;
+    scroll-margin-top:220px;
   }
 
   .q h3{
@@ -304,10 +304,10 @@
 </div>
 
 <script>
-const TOTAL_MINUTES = 30;
+const TOTAL_MINUTES = 45;
 const MARKS_PER_Q = 5;
-const TEACHER_EMAIL = "sec.comm110@gmail.com";
-const RESULT_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE";
+const ExaminerEmail = "sec.comm110@gmail.com";
+const RESULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxSe0j4QaRqyKaPwv8gfawsFGrkwHPNCA7uQaJpezoyDIJ-lSW22cW8zYyxtOWbyfc8ug/exec";
 
 const STORAGE_KEY = "ramzan_exam_state_v3";
 const AUTOSAVE_INTERVAL_MS = 5000;
@@ -895,7 +895,7 @@ async function submitExam(isAuto = false) {
     remainingSeconds,
     isAutoSubmit: isAuto,
     student,
-    teacherEmail: TEACHER_EMAIL,
+    ExaminerEmail: ExaminerEmail,
     score: correctCount * MARKS_PER_Q,
     correctCount,
     details,
@@ -905,7 +905,7 @@ async function submitExam(isAuto = false) {
   clearExamState();
   showResult(payload);
 
-  if (RESULT_WEBHOOK_URL && RESULT_WEBHOOK_URL !== "https://script.google.com/macros/s/AKfycbxSe0j4QaRqyKaPwv8gfawsFGrkwHPNCA7uQaJpezoyDIJ-lSW22cW8zYyxtOWbyfc8ug/exec") {
+  if (RESULT_WEBHOOK_URL && RESULT_WEBHOOK_URL !== "PASTE_YOUR_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE") {
     try {
       await fetch(RESULT_WEBHOOK_URL, {
         method: "POST",
@@ -917,7 +917,7 @@ async function submitExam(isAuto = false) {
       });
 
       document.getElementById("emailStatus").textContent =
-        "✅ Result submitted. Email has been sent to Student.";
+        "✅ Result submitted. Email has been sent to Examiner and Student.";
     } catch (e) {
       document.getElementById("emailStatus").textContent =
         "⚠️ Email sending failed: " + e.message;

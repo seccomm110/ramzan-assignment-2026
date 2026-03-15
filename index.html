@@ -236,10 +236,14 @@
   </div>
 
   <div class="main-heading">Mahe Ramzaan Assignment 2026</div>
+  <div id="examWindowMsg" class="notice hidden"></div>
 
   <div class="topbar">
-    <div>Total Questions: <b>20</b> • Total Marks: <b>100</b> • Time: <b>30 minutes</b></div>
-    <div class="timer" id="timerBox">Time Left: <span id="timer">30:00</span></div>
+    <div>Total Questions: <b>20</b> • Total Marks: <b>100</b> • Time: <b>45 minutes</b></div>
+    <div style="text-align:right;">
+      <div class="muted" id="currentDateTime">Date: -- | Time: --</div>
+      <div class="timer" id="timerBox">Time Left: <span id="timer">45:00</span></div>
+    </div>
   </div>
 
   <h3>Student Information</h3>
@@ -274,7 +278,10 @@
   <div class="sticky-header">
     <div class="topbar">
       <div><b>Mahe Ramzaan Assignment 2026</b></div>
-      <div class="timer" id="timerBox2">Time Left: <span id="timer2">30:00</span></div>
+      <div style="text-align:right;">
+        <div class="muted" id="currentDateTime2">Date: -- | Time: --</div>
+        <div class="timer" id="timerBox2">Time Left: <span id="timer2">45:00</span></div>
+      </div>
     </div>
 
     <div class="muted">Please answer all questions. Submit will work only after every question is answered.</div>
@@ -308,6 +315,8 @@ const TOTAL_MINUTES = 45;
 const MARKS_PER_Q = 5;
 const ExaminerEmail = "sec.comm110@gmail.com";
 const RESULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxSe0j4QaRqyKaPwv8gfawsFGrkwHPNCA7uQaJpezoyDIJ-lSW22cW8zYyxtOWbyfc8ug/exec";
+const EXAM_START = new Date(2026, 2, 16, 20, 0, 0); // 16-03-2026 8:00 PM
+const EXAM_END   = new Date(2026, 2, 17, 20, 0, 0); // 17-03-2026 8:00 PM
 
 const STORAGE_KEY = "ramzan_exam_state_v3";
 const AUTOSAVE_INTERVAL_MS = 5000;
@@ -636,6 +645,75 @@ function escapeHtml(s) {
   }[m]));
 }
 
+function formatDateTime(dt) {
+  const day = String(dt.getDate()).padStart(2, "0");
+  const month = String(dt.getMonth() + 1).padStart(2, "0");
+  const year = dt.getFullYear();
+
+  let hours = dt.getHours();
+  const minutes = String(dt.getMinutes()).padStart(2, "0");
+  const seconds = String(dt.getSeconds()).padStart(2, "0");
+  const ampm = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+
+  return {
+    date: `${day}-${month}-${year}`,
+    time: `${hours}:${minutes}:${seconds} ${ampm}`
+  };
+}
+
+function updateCurrentDateTime() {
+  const now = new Date();
+  const f = formatDateTime(now);
+
+  const el1 = document.getElementById("currentDateTime");
+  const el2 = document.getElementById("currentDateTime2");
+
+  if (el1) el1.textContent = `Date: ${f.date} | Time: ${f.time}`;
+  if (el2) el2.textContent = `Date: ${f.date} | Time: ${f.time}`;
+}
+
+function isExamWindowOpen() {
+  const now = new Date();
+  return now >= EXAM_START && now <= EXAM_END;
+}
+
+function getExamWindowMessage() {
+  const now = new Date();
+
+  if (now < EXAM_START) {
+    return "Exam link is not active yet. It will open on 16-03-2026 at 8:00 PM.";
+  }
+
+  if (now > EXAM_END) {
+    return "Exam link has expired. It closed on 17-03-2026 at 8:00 PM.";
+  }
+
+  return "";
+}
+
+function enforceExamWindowUI() {
+  const msgBox = document.getElementById("examWindowMsg");
+  const startBtn = document.getElementById("startBtn");
+
+  if (!msgBox || !startBtn) return;
+
+  if (!isExamWindowOpen()) {
+    msgBox.textContent = getExamWindowMessage();
+    msgBox.classList.remove("hidden");
+    startBtn.disabled = true;
+    startBtn.style.opacity = "0.6";
+    startBtn.style.cursor = "not-allowed";
+  } else {
+    msgBox.classList.add("hidden");
+    startBtn.disabled = false;
+    startBtn.style.opacity = "1";
+    startBtn.style.cursor = "pointer";
+  }
+}
+
 function updateTimer() {
   const mm = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
   const ss = (remainingSeconds % 60).toString().padStart(2, "0");
@@ -790,6 +868,11 @@ function restoreExamIfAvailable() {
 updateTimer();
 
 document.getElementById("startBtn").addEventListener("click", () => {
+  if (!isExamWindowOpen()) {
+    alert(getExamWindowMessage());
+    return;
+  }
+
   const name = document.getElementById("studentName").value.trim();
   const roll = document.getElementById("studentRoll").value.trim();
   const email = document.getElementById("studentEmail").value.trim();
@@ -963,6 +1046,10 @@ function showResult(payload) {
 }
 
 restoreExamIfAvailable();
+updateCurrentDateTime();
+setInterval(updateCurrentDateTime, 1000);
+enforceExamWindowUI();
+setInterval(enforceExamWindowUI, 30000);
 </script>
 
 </body>

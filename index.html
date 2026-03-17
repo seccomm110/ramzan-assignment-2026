@@ -315,8 +315,9 @@ const TOTAL_MINUTES = 45;
 const MARKS_PER_Q = 5;
 const ExaminerEmail = "sec.comm110@gmail.com";
 const RESULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxSe0j4QaRqyKaPwv8gfawsFGrkwHPNCA7uQaJpezoyDIJ-lSW22cW8zYyxtOWbyfc8ug/exec";
+// ===== EXAM WINDOW CONFIG =====
 const EXAM_START = new Date(2026, 2, 16, 20, 0, 0); // 16-03-2026 8:00 PM
-const EXAM_END   = new Date(2026, 2, 17, 20, 0, 0); // 17-03-2026 8:00 PM
+const EXAM_END   = new Date(2026, 2, 18, 0, 0, 0);  // 18-03-2026 12:00 AM (extended)
 
 const STORAGE_KEY = "ramzan_exam_state_v3";
 const AUTOSAVE_INTERVAL_MS = 5000;
@@ -688,7 +689,7 @@ function getExamWindowMessage() {
   }
 
   if (now > EXAM_END) {
-    return "Exam link has expired. It closed on 17-03-2026 at 8:00 PM.";
+    return "Exam link has expired. It closed on 18-03-2026 at 12:00 AM.";
   }
 
   return "";
